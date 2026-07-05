@@ -8,7 +8,187 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  background: #02090f;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page-long descent gradient: surface â†’ ocean floor */
+.ocean-bg {
+  background: linear-gradient(
+    180deg,
+    #000 0%,
+    #043240 16%,
+    #05242f 40%,
+    #03151f 68%,
+    #02090f 100%
+  );
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-70vh);
+    opacity: 0;
+  }
+}
+@keyframes rayShift {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: skewX(-12deg) translateX(0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: skewX(-12deg) translateX(30px);
+  }
+}
+@keyframes fishDrift {
+  0% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 80px));
+  }
+}
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes fishWiggle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes swayHard {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes plankton {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------- Animation helper classes ---------- */
+.anim-1 {
+  animation: fadeSlideUp 0.8s ease 0.2s both;
+}
+.anim-2 {
+  animation: fadeSlideUp 0.8s ease 0.4s both;
+}
+.anim-3 {
+  animation: fadeSlideUp 0.8s ease 0.7s both;
+}
+.anim-4 {
+  animation: fadeSlideUp 0.8s ease 0.9s both;
+}
+
+.ray {
+  animation: rayShift 9s ease-in-out infinite;
+}
+.bubble {
+  animation: rise 14s linear infinite;
+}
+.fish-school {
+  animation: fishDrift 42s linear infinite;
+}
+.fish-wiggle {
+  animation: fishWiggle 3.2s ease-in-out infinite;
+}
+.sway {
+  animation: sway 6.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.sway-hard {
+  animation: swayHard 5.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.plankton-dot {
+  animation: plankton 7s ease-in-out infinite;
+}
+.glow-pulse {
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+.menu-panel {
+  background: rgba(2, 9, 15, 0.98);
+  transition:
+    height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-1,
+  .anim-2,
+  .anim-3,
+  .anim-4,
+  .ray,
+  .bubble,
+  .fish-school,
+  .fish-wiggle,
+  .sway,
+  .sway-hard,
+  .plankton-dot,
+  .glow-pulse {
+    animation: none !important;
+  }
+  .menu-panel {
+    transition: none;
+  }
 }
